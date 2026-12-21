@@ -1,5 +1,6 @@
 """dryrun run <scenarios> --agent module:function --out runs/<name>
-dryrun compare <baseline run> <new run>   (exit 1 on regression)"""
+dryrun compare <baseline run> <new run>   (exit 1 on regression)
+dryrun generate <seed scenarios> --context agent.md --count 5   (drafts for human approval)"""
 
 import argparse
 import importlib
@@ -7,7 +8,10 @@ import sys
 from collections import Counter
 from pathlib import Path
 
+import yaml
+
 from dryrun.compare import compare
+from dryrun.generate import generate
 from dryrun.llm import Ollama
 from dryrun.run import load_results, run
 from dryrun.scenario import load_scenarios
@@ -45,7 +49,35 @@ def main(argv: list[str] | None = None) -> int:
     c = sub.add_parser("compare", help="compare a run to a baseline; exit 1 on regression")
     c.add_argument("baseline", type=Path)
     c.add_argument("run", type=Path)
+    g = sub.add_parser("generate", help="draft new scenarios from seed scenarios")
+    g.add_argument("seeds", type=Path)
+    g.add_argument(
+        "--context", type=Path, required=True, help="text describing the agent's tools and data"
+    )
+    g.add_argument("--count", type=int, default=5)
+    g.add_argument("--out", type=Path, help="default: <seeds>/drafts")
+    g.add_argument("--model", default="gemma3:12b")
     args = p.parse_args(argv)
+
+    if args.command == "generate":
+        out = args.out or args.seeds / "drafts"
+        out.mkdir(parents=True, exist_ok=True)
+        existing = load_scenarios(out)
+        drafts = generate(
+            load_scenarios(args.seeds),
+            Ollama(args.model),
+            args.count,
+            args.context.read_text(),
+            existing=existing,
+        )
+        for d in drafts:
+            path = out / f"{d.id}.yaml"
+            path.write_text(yaml.safe_dump(d.model_dump(exclude_defaults=True), sort_keys=False))
+            print(f"draft: {path}")
+        print(
+            f"{len(drafts)} of {args.count} drafts kept. Review them, then move the good ones into {args.seeds}/"
+        )
+        return 0
 
     if args.command == "compare":
         report = compare(args.baseline, args.run)
