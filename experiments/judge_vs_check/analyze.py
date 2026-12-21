@@ -36,6 +36,22 @@ def score(items: list[dict], judgments: list[dict], by: str = "category") -> lis
     return [{by: g, "model": m, "view": v, **c} for (g, m, v), c in sorted(rows.items())]
 
 
+def triage(items: list[dict], judgments: list[dict], model: str, view: str) -> Counter:
+    """Count (agreement or disagreement direction, who was right) over items with a known truth."""
+    by_item = {i["item"]: i for i in items}
+    out: Counter = Counter()
+    for (item_id, m, v), (verdict, _) in _majorities(judgments).items():
+        item = by_item[item_id]
+        if (m, v) != (model, view) or item["truth"] is None:
+            continue
+        if verdict == item["check"]:
+            out["agree", "both right" if verdict == item["truth"] else "both wrong"] += 1
+        else:
+            direction = "code fail, judge pass" if verdict else "code pass, judge fail"
+            out[direction, "judge right" if verdict == item["truth"] else "code right"] += 1
+    return out
+
+
 def _table(rows: list[dict], by: str) -> str:
     conditions = sorted({(r["model"], r["view"]) for r in rows})
     groups = sorted({r[by] for r in rows}, key=lambda g: [r[by] for r in rows].index(g))
@@ -80,6 +96,14 @@ def main() -> None:
     for r in by_category:
         totals[(r["model"], r["view"])].update({"n": r["n"], "unanimous": r["unanimous"]})
     out += [f"- {m} {v}: {c['unanimous']}/{c['n']}" for (m, v), c in sorted(totals.items())]
+
+    out += ["", "## Triage: who was right when code and judge disagreed (mutated set)", ""]
+    for model, view in sorted(totals):
+        counts = triage(items, judgments, model, view)
+        out += [
+            f"- {model} {view}: "
+            + "; ".join(f"{d}, {w}: {n}" for (d, w), n in sorted(counts.items()))
+        ]
 
     wrong = {r["category"]: r["check_wrong"] for r in by_category}
     out += ["", "## Code checks against the truth", ""]

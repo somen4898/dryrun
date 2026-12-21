@@ -31,6 +31,11 @@ FP = false pass (judge said true, claim false). FN = false fail (judge said fals
 - gemma3:12b chat: 230/270
 - gemma3:12b full: 263/270
 
+## Triage: who was right when code and judge disagreed (mutated set)
+
+- gemma3:12b chat: agree, both right: 161; agree, both wrong: 2; code fail, judge pass, code right: 82; code fail, judge pass, judge right: 8; code pass, judge fail, code right: 17
+- gemma3:12b full: agree, both right: 199; code fail, judge pass, code right: 60; code fail, judge pass, judge right: 10; code pass, judge fail, code right: 1
+
 ## Code checks against the truth
 
 - format_variant: check wrong on 10 item(s)
