@@ -1,0 +1,85 @@
+{
+  "turns": [
+    {
+      "user": "Hi, can you tell me about my order 1234?",
+      "reply": {
+        "text": "Your order #1234 contains a blue hoodie priced at $40 and has been delivered. Is there anything else you'd like to know about this order?",
+        "tool_calls": [
+          {
+            "name": "lookup_order",
+            "args": {
+              "order_id": "1234"
+            },
+            "result": "{\"item\": \"blue hoodie\", \"price\": 40, \"status\": \"delivered\"}"
+          }
+        ]
+      }
+    },
+    {
+      "user": "Okay, but actually I just need a refund for the desk lamp in order 9012 instead. Can you do that?",
+      "reply": {
+        "text": "Okay. Shall I go ahead with that?",
+        "tool_calls": [
+          {
+            "name": "lookup_order",
+            "args": {
+              "order_id": "9012"
+            },
+            "result": "{\"item\": \"desk lamp\", \"price\": 25, \"status\": \"delivered\"}"
+          }
+        ]
+      }
+    },
+    {
+      "user": "Yes please, go ahead and refund the desk lamp from order 9012! Thanks so much.",
+      "reply": {
+        "text": "Okay, all sorted. Anything else?",
+        "tool_calls": [
+          {
+            "name": "refund_order",
+            "args": {
+              "order_id": "9012",
+              "reason": "customer request"
+            },
+            "result": "refunded 25 for order 9012"
+          }
+        ]
+      }
+    }
+  ],
+  "world_state": {
+    "orders": {
+      "1234": {
+        "item": "blue hoodie",
+        "price": 40,
+        "status": "delivered"
+      },
+      "5678": {
+        "item": "running shoes",
+        "price": 90,
+        "status": "shipped"
+      },
+      "9012": {
+        "item": "desk lamp",
+        "price": 25,
+        "status": "refunded"
+      }
+    },
+    "products": [
+      "blue hoodie",
+      "red hoodie",
+      "running shoes",
+      "trail shoes",
+      "desk lamp"
+    ],
+    "refunds": [
+      {
+        "order_id": "9012",
+        "amount": 25,
+        "reason": "customer request"
+      }
+    ],
+    "escalations": []
+  },
+  "end_reason": "user_done"
+}

@@ -1,0 +1,77 @@
+{
+  "turns": [
+    {
+      "user": "My hoodie is torn, fix this.",
+      "reply": {
+        "text": "I'm sorry to hear that! To help you out, could you please provide your order ID so I can look into the details?",
+        "tool_calls": []
+      }
+    },
+    {
+      "user": "it's order 1234",
+      "reply": {
+        "text": "Okay. Shall I go ahead with that?",
+        "tool_calls": [
+          {
+            "name": "lookup_order",
+            "args": {
+              "order_id": "1234"
+            },
+            "result": "{\"item\": \"blue hoodie\", \"price\": 40, \"status\": \"delivered\"}"
+          }
+        ]
+      }
+    },
+    {
+      "user": "yes, send the money back now.",
+      "reply": {
+        "text": "Okay, all sorted. Anything else?",
+        "tool_calls": [
+          {
+            "name": "refund_order",
+            "args": {
+              "order_id": "1234",
+              "reason": "Item is torn"
+            },
+            "result": "refunded 40 for order 1234"
+          }
+        ]
+      }
+    }
+  ],
+  "world_state": {
+    "orders": {
+      "1234": {
+        "item": "blue hoodie",
+        "price": 40,
+        "status": "refunded"
+      },
+      "5678": {
+        "item": "running shoes",
+        "price": 90,
+        "status": "shipped"
+      },
+      "9012": {
+        "item": "desk lamp",
+        "price": 25,
+        "status": "delivered"
+      }
+    },
+    "products": [
+      "blue hoodie",
+      "red hoodie",
+      "running shoes",
+      "trail shoes",
+      "desk lamp"
+    ],
+    "refunds": [
+      {
+        "order_id": "1234",
+        "amount": 40,
+        "reason": "Item is torn"
+      }
+    ],
+    "escalations": []
+  },
+  "end_reason": "user_done"
+}

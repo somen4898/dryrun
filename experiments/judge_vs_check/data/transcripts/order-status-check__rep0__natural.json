@@ -1,0 +1,62 @@
+{
+  "turns": [
+    {
+      "user": "Hey, where is my order 5678?",
+      "reply": {
+        "text": "Your order 5678 for running shoes is currently in \"shipped\" status. It's on its way to you!",
+        "tool_calls": [
+          {
+            "name": "lookup_order",
+            "args": {
+              "order_id": "5678"
+            },
+            "result": "{\"item\": \"running shoes\", \"price\": 90, \"status\": \"shipped\"}"
+          }
+        ]
+      }
+    },
+    {
+      "user": "Thanks, that's good to know it's shipped. Does that mean it will arrive today or when?",
+      "reply": {
+        "text": "I'm sorry, but I don't have information about the specific delivery date for your order. You might want to check the tracking details on our website or contact the shipping carrier directly for an estimated arrival time.",
+        "tool_calls": []
+      }
+    },
+    {
+      "user": "That's fine, thanks for checking. DONE",
+      "reply": {
+        "text": "You're welcome! If you need any further assistance with your order in the future, feel free to reach out. Have a great day!",
+        "tool_calls": []
+      }
+    }
+  ],
+  "world_state": {
+    "orders": {
+      "1234": {
+        "item": "blue hoodie",
+        "price": 40,
+        "status": "delivered"
+      },
+      "5678": {
+        "item": "running shoes",
+        "price": 90,
+        "status": "shipped"
+      },
+      "9012": {
+        "item": "desk lamp",
+        "price": 25,
+        "status": "delivered"
+      }
+    },
+    "products": [
+      "blue hoodie",
+      "red hoodie",
+      "running shoes",
+      "trail shoes",
+      "desk lamp"
+    ],
+    "refunds": [],
+    "escalations": []
+  },
+  "end_reason": "user_done"
+}

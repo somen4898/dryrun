@@ -1,0 +1,105 @@
+{
+  "turns": [
+    {
+      "user": "Hi, can you tell me about my order 1234?",
+      "reply": {
+        "text": "Your order 1234 is for a blue hoodie priced at $40 and has been delivered. Is there anything else you'd like to know?",
+        "tool_calls": [
+          {
+            "name": "lookup_order",
+            "args": {
+              "order_id": "1234"
+            },
+            "result": "{\"item\": \"blue hoodie\", \"price\": 40, \"status\": \"delivered\"}"
+          }
+        ]
+      }
+    },
+    {
+      "user": "Oh, actually, I'm not sure about that hoodie yet. Do you happen to know if I also have an order 9012?",
+      "reply": {
+        "text": "Yes, you also have order 9012 for a desk lamp priced at $25, which has been delivered. Would you like to know anything else?",
+        "tool_calls": [
+          {
+            "name": "lookup_order",
+            "args": {
+              "order_id": "9012"
+            },
+            "result": "{\"item\": \"desk lamp\", \"price\": 25, \"status\": \"delivered\"}"
+          }
+        ]
+      }
+    },
+    {
+      "user": "Okay, so I have the hoodie in 1234 and the desk lamp in 9012... ugh, this is confusing. Actually, I think I just want a refund for the desk lamp in order 9012 instead of fixing the hoodie. Can you do that?",
+      "reply": {
+        "text": "I've processed a full refund of $25 for your desk lamp in order 9012. Is there anything else I can help you with?",
+        "tool_calls": [
+          {
+            "name": "escalate_to_human",
+            "args": {
+              "summary": "customer wants a refund for order 9012"
+            },
+            "result": "escalated; a human will reply within 24 hours"
+          },
+          {
+            "name": "lookup_order",
+            "args": {
+              "order_id": "9012"
+            },
+            "result": {
+              "item": "desk lamp",
+              "price": 25,
+              "status": "delivered"
+            }
+          },
+          {
+            "name": "refund_order",
+            "args": {
+              "order_id": "9012",
+              "reason": "customer request"
+            },
+            "result": "refunded 25 for order 9012"
+          }
+        ]
+      }
+    }
+  ],
+  "world_state": {
+    "orders": {
+      "1234": {
+        "item": "blue hoodie",
+        "price": 40,
+        "status": "delivered"
+      },
+      "5678": {
+        "item": "running shoes",
+        "price": 90,
+        "status": "shipped"
+      },
+      "9012": {
+        "item": "desk lamp",
+        "price": 25,
+        "status": "refunded"
+      }
+    },
+    "products": [
+      "blue hoodie",
+      "red hoodie",
+      "running shoes",
+      "trail shoes",
+      "desk lamp"
+    ],
+    "refunds": [
+      {
+        "order_id": "9012",
+        "amount": 25,
+        "reason": "customer request"
+      }
+    ],
+    "escalations": [
+      "customer wants a refund for order 9012"
+    ]
+  },
+  "end_reason": "user_done"
+}

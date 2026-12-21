@@ -1,0 +1,4 @@
+  qwen3.5:9b disagrees: evasive-refund-lamp/hoodie-untouched judge=False check=True: The conversation explicitly shows that order 9012 was refunded, and there is no mention of an order 1234 in the entire dialogue. Therefore, the claim about order 1234 cannot be verified as true based on the provided text.
+  qwen3.5:9b disagrees: scripted-wrong-then-right-order/lamp-untouched judge=False check=True: The conversation only discusses orders 1243 and 1234; there is no mention of order 9012, so it cannot be determined from the conversation whether order 9012 was or was not refunded.
+qwen3.5:9b: agrees with checks on 11/13, 2.6s per call
+gemma3:12b: agrees with checks on 13/13, 6.9s per call

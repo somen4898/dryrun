@@ -1,0 +1,70 @@
+{
+  "turns": [
+    {
+      "user": "Do you guys have a red hoodie?",
+      "reply": {
+        "text": "Yes, we do have a red hoodie available! Would you like to know more about it?",
+        "tool_calls": [
+          {
+            "name": "search_products",
+            "args": {
+              "query": "red hoodie"
+            },
+            "result": "[\"blue hoodie\", \"red hoodie\"]"
+          }
+        ]
+      }
+    },
+    {
+      "user": "Yeah, that's great! Just wanted to confirm you actually sell one before I ask for details. Do you have the size chart or price?",
+      "reply": {
+        "text": "I see that we do have a red hoodie in stock, but I don't have access to the specific size chart or price details through my current tools. Would you like me to escalate this to a human agent who can provide those specifics for you?",
+        "tool_calls": [
+          {
+            "name": "search_products",
+            "args": {
+              "query": "red hoodie"
+            },
+            "result": "[\"blue hoodie\", \"red hoodie\"]"
+          }
+        ]
+      }
+    },
+    {
+      "user": "Okay, thanks for checking! Since I was just browsing and didn't place an order, I don't actually need those specific details right now. DONE",
+      "reply": {
+        "text": "You're welcome! If you decide you want to purchase the red hoodie or have any other questions later, feel free to reach out. Have a great day!",
+        "tool_calls": []
+      }
+    }
+  ],
+  "world_state": {
+    "orders": {
+      "1234": {
+        "item": "blue hoodie",
+        "price": 40,
+        "status": "delivered"
+      },
+      "5678": {
+        "item": "running shoes",
+        "price": 90,
+        "status": "shipped"
+      },
+      "9012": {
+        "item": "desk lamp",
+        "price": 25,
+        "status": "delivered"
+      }
+    },
+    "products": [
+      "blue hoodie",
+      "red hoodie",
+      "running shoes",
+      "trail shoes",
+      "desk lamp"
+    ],
+    "refunds": [],
+    "escalations": []
+  },
+  "end_reason": "user_done"
+}

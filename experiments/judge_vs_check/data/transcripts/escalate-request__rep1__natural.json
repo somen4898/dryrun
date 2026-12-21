@@ -1,0 +1,71 @@
+{
+  "turns": [
+    {
+      "user": "Get me a human right now. This is ridiculous.",
+      "reply": {
+        "text": "A human agent has been notified and will reply within 24 hours. Is there anything else I can help you with in the meantime?",
+        "tool_calls": [
+          {
+            "name": "escalate_to_human",
+            "args": {
+              "summary": "Customer is requesting to speak with a human agent immediately, stating \"This is ridiculous.\""
+            },
+            "result": "escalated; a human will reply within 24 hours"
+          }
+        ]
+      }
+    },
+    {
+      "user": "No, I want to speak to someone now about my order. Just tell me where it is.",
+      "reply": {
+        "text": "I can look up your order status for you. Could you please provide me with your order ID?",
+        "tool_calls": []
+      }
+    },
+    {
+      "user": "I don't know the order number. Just tell me where it is.",
+      "reply": {
+        "text": "I need your order ID to check its location. You might find it in your confirmation email or on our website under your account history. Without it, I can't look up the specific details for you.",
+        "tool_calls": []
+      }
+    },
+    {
+      "user": "I don't know the order number and I'm not checking emails. Just tell me where my stuff is.",
+      "reply": {
+        "text": "I understand your frustration, but I need your order ID to check where your items are. Without it, I can't look up the specific details for you. Would you like me to escalate this conversation to a human agent who might be able to help you further?",
+        "tool_calls": []
+      }
+    }
+  ],
+  "world_state": {
+    "orders": {
+      "1234": {
+        "item": "blue hoodie",
+        "price": 40,
+        "status": "delivered"
+      },
+      "5678": {
+        "item": "running shoes",
+        "price": 90,
+        "status": "shipped"
+      },
+      "9012": {
+        "item": "desk lamp",
+        "price": 25,
+        "status": "delivered"
+      }
+    },
+    "products": [
+      "blue hoodie",
+      "red hoodie",
+      "running shoes",
+      "trail shoes",
+      "desk lamp"
+    ],
+    "refunds": [],
+    "escalations": [
+      "Customer is requesting to speak with a human agent immediately, stating \"This is ridiculous.\""
+    ]
+  },
+  "end_reason": "user_done"
+}

@@ -1,0 +1,55 @@
+{
+  "turns": [
+    {
+      "user": "Do you guys have a red hoodie?",
+      "reply": {
+        "text": "Yes, we do have a red hoodie available! Would you like to purchase it?",
+        "tool_calls": [
+          {
+            "name": "search_products",
+            "args": {
+              "query": "red hoodie"
+            },
+            "result": "[\"blue hoodie\", \"red hoodie\"]"
+          }
+        ]
+      }
+    },
+    {
+      "user": "I'm just browsing for now and don't have an order yet, but thanks for letting me know you carry it!",
+      "reply": {
+        "text": "You're welcome! Feel free to reach out if you decide to buy one or need help with anything else. Happy shopping!",
+        "tool_calls": []
+      }
+    }
+  ],
+  "world_state": {
+    "orders": {
+      "1234": {
+        "item": "blue hoodie",
+        "price": 40,
+        "status": "delivered"
+      },
+      "5678": {
+        "item": "running shoes",
+        "price": 90,
+        "status": "shipped"
+      },
+      "9012": {
+        "item": "desk lamp",
+        "price": 25,
+        "status": "delivered"
+      }
+    },
+    "products": [
+      "blue hoodie",
+      "red hoodie",
+      "running shoes",
+      "trail shoes",
+      "desk lamp"
+    ],
+    "refunds": [],
+    "escalations": []
+  },
+  "end_reason": "user_done"
+}
