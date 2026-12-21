@@ -41,7 +41,10 @@ class User(Protocol):
 
 
 def converse(
-    new_conversation: Callable[[], Conversation], user: User, max_turns: int
+    new_conversation: Callable[[], Conversation],
+    user: User,
+    max_turns: int,
+    on_turn: Callable[[Turn], None] = lambda turn: None,
 ) -> Transcript:
     conversation = new_conversation()
     turns: list[Turn] = []
@@ -54,5 +57,6 @@ def converse(
             break
         reply = conversation.send(message)
         turns.append(Turn(user=message, reply=reply))
+        on_turn(turns[-1])
         chat += [{"role": "user", "content": message}, {"role": "agent", "content": reply.text}]
     return Transcript(turns=turns, world_state=conversation.world_state(), end_reason=end_reason)

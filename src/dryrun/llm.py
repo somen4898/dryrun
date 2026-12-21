@@ -5,15 +5,21 @@ import urllib.request
 
 
 class Ollama:
-    def __init__(self, model: str, url: str = "http://localhost:11434", temperature: float = 0.7):
-        self._model, self._url, self._temperature = model, url, temperature
+    def __init__(
+        self,
+        model: str,
+        url: str = "http://localhost:11434",
+        temperature: float = 0.7,
+        think: bool = False,
+    ):
+        self._model, self._url, self._temperature, self._think = model, url, temperature, think
 
     def complete(self, system: str, messages: list[dict[str, str]]) -> str:
         body = {
             "model": self._model,
             "messages": [{"role": "system", "content": system}, *messages],
             "stream": False,
-            "think": False,  # thinking costs ~10x latency; see ADR 0001
+            "think": self._think,  # off by default: ~10x latency (ADR 0001)
             "options": {"temperature": self._temperature},
         }
         request = urllib.request.Request(

@@ -46,3 +46,9 @@ def test_user_never_sees_tool_calls():
     converse(FakeConversation, SpyUser(), max_turns=5)
 
     assert seen[-1] == [{"role": "user", "content": "hi"}, {"role": "agent", "content": "echo: hi"}]
+
+
+def test_each_turn_is_reported_as_it_happens():
+    seen = []
+    converse(FakeConversation, ScriptedUser(["hi", "bye"]), max_turns=10, on_turn=seen.append)
+    assert [turn.user for turn in seen] == ["hi", "bye"]

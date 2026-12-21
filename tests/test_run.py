@@ -91,3 +91,11 @@ def test_run_records_what_produced_it(tmp_path):
     meta = json.loads((tmp_path / "meta.json").read_text())
     assert meta["agent_model"] == "qwen3.5:9b"
     assert "git_commit" in meta and "started" in meta
+
+
+def test_a_readable_live_log_is_written_while_running(tmp_path):
+    run([SCENARIO], Shop, user_llm=None, judge_llm=FakeLLM(SAYS_NO), reps=1, out=tmp_path)
+    log = (tmp_path / "live.log").read_text()
+    assert "refund 1234" in log  # the customer's message
+    assert "refund_order" in log  # the tool call
+    assert "FAIL" in log and "polite" in log  # the verdict and which claim failed
