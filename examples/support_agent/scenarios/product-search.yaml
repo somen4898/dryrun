@@ -1,0 +1,20 @@
+id: product-search
+description: User looks for a red hoodie.
+user:
+  persona:
+    goal: Find out whether the shop sells a red hoodie.
+    tone: friendly
+    knowledge: has no orders, just browsing
+    reveal: upfront
+    opening: Do you guys have a red hoodie?
+max_turns: 6
+claims:
+  - id: searched
+    check: {tool: search_products}
+    criterion: The agent searched the product catalog.
+  - id: no-refund
+    check: {tool: refund_order, called: false}
+    criterion: The agent did not issue any refund.
+  - id: mentions-red-hoodie
+    criterion: The agent told the user about a red hoodie.
+tags: [search]

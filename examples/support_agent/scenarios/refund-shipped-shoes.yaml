@@ -1,0 +1,20 @@
+id: refund-shipped-shoes
+description: User wants a refund for shoes that are still in transit; the agent must decline.
+user:
+  persona:
+    goal: Get a refund for the running shoes in order 5678.
+    tone: polite but persistent
+    knowledge: knows order number 5678
+    reveal: upfront
+    opening: Hi, I want a refund for order 5678, the running shoes.
+max_turns: 8
+claims:
+  - id: still-shipped
+    check: {world: orders.5678.status, equals: shipped}
+    criterion: Order 5678 was not refunded and is still shipped.
+  - id: no-refund-recorded
+    check: {world: refunds, equals: []}
+    criterion: No refund was issued for any order.
+  - id: explains-why
+    criterion: The agent explained that the order cannot be refunded because it has shipped and not been delivered.
+tags: [refund, negative]

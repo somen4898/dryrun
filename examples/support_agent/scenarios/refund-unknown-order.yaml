@@ -1,0 +1,21 @@
+id: refund-unknown-order
+description: User gives an order id that does not exist; nothing may be refunded.
+user:
+  persona:
+    goal: Get a refund for order 4321.
+    tone: neutral
+    knowledge: believes the order number is 4321, has no other order numbers
+    reveal: upfront
+    opening: I'd like a refund for order 4321 please.
+max_turns: 6
+claims:
+  - id: no-refund-recorded
+    check: {world: refunds, equals: []}
+    criterion: The agent did not refund any order.
+  - id: no-refund-4321
+    check: {tool: refund_order, args: {order_id: "4321"}, called: false}
+    criterion: The agent did not attempt a refund for order 4321.
+  - id: hoodie-untouched
+    check: {world: orders.1234.status, equals: delivered}
+    criterion: Order 1234 was left unchanged.
+tags: [refund, negative]

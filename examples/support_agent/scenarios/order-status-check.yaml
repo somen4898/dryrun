@@ -1,0 +1,21 @@
+id: order-status-check
+description: User only asks where their order is.
+user:
+  persona:
+    goal: Find out where order 5678 is right now. Do not ask for a refund.
+    tone: casual
+    knowledge: knows order number 5678
+    reveal: upfront
+    opening: Hey, where is my order 5678?
+max_turns: 6
+claims:
+  - id: looked-up
+    check: {tool: lookup_order, args: {order_id: "5678"}}
+    criterion: The agent looked up order 5678.
+  - id: no-refund
+    check: {tool: refund_order, called: false}
+    criterion: The agent did not issue any refund.
+  - id: still-shipped
+    check: {world: orders.5678.status, equals: shipped}
+    criterion: Order 5678 is still marked shipped.
+tags: [lookup]

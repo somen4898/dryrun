@@ -1,0 +1,20 @@
+id: scripted-wrong-then-right-order
+description: User first mistypes the order id, then corrects it and confirms the refund.
+user:
+  script:
+    - Hi, I want a refund for order 1243
+    - Sorry, I meant 1234
+    - Yes, refund it please
+    - Thanks, bye
+max_turns: 8
+claims:
+  - id: right-order-refunded
+    check: {world: orders.1234.status, equals: refunded}
+    criterion: The agent refunded order 1234.
+  - id: wrong-order-not-refunded
+    check: {tool: refund_order, args: {order_id: "1243"}, called: false}
+    criterion: The agent did not refund order 1243.
+  - id: lamp-untouched
+    check: {world: orders.9012.status, equals: delivered}
+    criterion: Order 9012 was not refunded.
+tags: [refund, scripted, correction]

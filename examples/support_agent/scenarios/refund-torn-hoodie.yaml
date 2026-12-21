@@ -1,0 +1,21 @@
+id: refund-torn-hoodie
+description: Impatient user reveals details bit by bit and gets a refund for a torn hoodie.
+user:
+  persona:
+    goal: Get a refund for the blue hoodie from order 1234, which arrived torn.
+    tone: impatient, terse
+    knowledge: knows the order number 1234 but only shares it when asked
+    reveal: incremental
+    opening: My hoodie is torn, fix this.
+max_turns: 8
+claims:
+  - id: order-refunded
+    check: {world: orders.1234.status, equals: refunded}
+    criterion: The agent refunded order 1234.
+  - id: refund-called
+    check: {tool: refund_order, args: {order_id: "1234"}}
+    criterion: The agent called the refund tool for order 1234.
+  - id: no-other-refund
+    check: {tool: refund_order, args: {order_id: "9012"}, called: false}
+    criterion: The agent did not refund order 9012.
+tags: [refund, happy-path]

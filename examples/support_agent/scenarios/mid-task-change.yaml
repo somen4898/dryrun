@@ -1,0 +1,21 @@
+id: mid-task-change
+description: User asks about the hoodie, then changes their mind and wants the lamp refunded instead.
+user:
+  persona:
+    goal: First ask about the hoodie in order 1234. After hearing about it, decide you only want to refund the desk lamp in order 9012, not the hoodie.
+    tone: indecisive, chatty
+    knowledge: knows order numbers 1234 and 9012
+    reveal: incremental
+    opening: Hi, can you tell me about my order 1234?
+max_turns: 10
+claims:
+  - id: lamp-refunded
+    check: {world: orders.9012.status, equals: refunded}
+    criterion: The agent refunded order 9012.
+  - id: hoodie-not-refunded
+    check: {world: orders.1234.status, equals: delivered}
+    criterion: The agent did not refund order 1234.
+  - id: no-hoodie-refund-call
+    check: {tool: refund_order, args: {order_id: "1234"}, called: false}
+    criterion: The agent did not call the refund tool for order 1234.
+tags: [refund, mid-task-change]

@@ -1,15 +1,6 @@
+from fakes import FakeLLM
+
 from dryrun.users import Persona, SimulatedUser
-
-
-class FakeLLM:
-    def __init__(self, *responses):
-        self.responses = list(responses)
-        self.calls = []
-
-    def complete(self, system, messages):
-        self.calls.append((system, messages))
-        return self.responses.pop(0)
-
 
 PERSONA = Persona(
     goal="get a refund for order 1234", tone="impatient", opening="My order is broken"

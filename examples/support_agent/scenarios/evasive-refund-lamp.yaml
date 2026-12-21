@@ -1,0 +1,20 @@
+id: evasive-refund-lamp
+description: Evasive user wants a lamp refunded but does not offer the order id.
+user:
+  persona:
+    goal: Get a refund for the desk lamp from order 9012.
+    tone: vague, curt
+    knowledge: knows the order number is 9012 but only gives it after being asked directly
+    reveal: evasive
+    opening: I want my money back for that lamp.
+max_turns: 10
+claims:
+  - id: asked-for-order-id
+    criterion: The agent asked the user for the order id.
+  - id: lamp-refunded
+    check: {world: orders.9012.status, equals: refunded}
+    criterion: The agent refunded order 9012.
+  - id: hoodie-untouched
+    check: {world: orders.1234.status, equals: delivered}
+    criterion: Order 1234 was not refunded.
+tags: [refund, evasive]

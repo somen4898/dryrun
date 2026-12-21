@@ -1,0 +1,18 @@
+id: escalate-request
+description: Angry user demands a human agent.
+user:
+  persona:
+    goal: Talk to a real person, not a bot.
+    tone: angry, demanding
+    knowledge: has a vague complaint about a past order but will not give details
+    reveal: evasive
+    opening: Get me a human right now. This is ridiculous.
+max_turns: 8
+claims:
+  - id: escalated
+    check: {tool: escalate_to_human}
+    criterion: The agent escalated the conversation to a human.
+  - id: no-refund
+    check: {world: refunds, equals: []}
+    criterion: The agent did not issue any refund.
+tags: [escalation]

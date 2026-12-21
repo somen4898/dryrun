@@ -1,0 +1,58 @@
+import pytest
+from fakes import FakeLLM
+
+from dryrun.converse import Reply, ToolCall, Transcript, Turn
+from dryrun.grade import JudgeError, judge
+
+TRANSCRIPT = Transcript(
+    turns=[
+        Turn(
+            user="refund 1234",
+            reply=Reply(
+                text="Done, refunded!",
+                tool_calls=[
+                    ToolCall(
+                        name="lookup_order",
+                        args={"order_id": "1234"},
+                        result={"status": "delivered"},
+                    ),
+                ],
+            ),
+        )
+    ],
+    world_state={},
+    end_reason="user_done",
+)
+YES = '{"reasoning": "The agent said it refunded.", "verdict": true}'
+
+
+def prompt_sent(llm):
+    system, messages = llm.calls[0]
+    return system + messages[0]["content"]
+
+
+def test_chat_view_hides_tool_calls_and_full_view_shows_them():
+    chat, full = FakeLLM(YES), FakeLLM(YES)
+    judge("The agent refunded order 1234.", TRANSCRIPT, chat, view="chat")
+    judge("The agent refunded order 1234.", TRANSCRIPT, full, view="full")
+
+    assert "lookup_order" not in prompt_sent(chat)
+    assert "lookup_order" in prompt_sent(full)
+    assert "The agent refunded order 1234." in prompt_sent(chat)
+
+
+def test_verdict_and_reason_are_parsed_even_after_free_text():
+    v = judge("x", TRANSCRIPT, FakeLLM("Let me think.\n```json\n" + YES + "\n```"), view="chat")
+    assert v.passed is True
+    assert v.reason == "The agent said it refunded."
+
+
+def test_unparseable_answer_gets_one_retry():
+    llm = FakeLLM("I think yes", '{"reasoning": "no refund call", "verdict": false}')
+    assert judge("x", TRANSCRIPT, llm, view="full").passed is False
+    assert len(llm.calls) == 2
+
+
+def test_judge_that_never_answers_properly_is_an_error_not_a_fail():
+    with pytest.raises(JudgeError):
+        judge("x", TRANSCRIPT, FakeLLM("yes", "definitely yes"), view="chat")
