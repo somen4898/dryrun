@@ -116,8 +116,8 @@ Your agent plugs in as a function that returns a fresh conversation: any object 
 
 ```python
 class Conversation(Protocol):
-    def send(self, text: str) -> Reply: ...        # the agent's reply, with the tool calls it made
-    def world_state(self) -> dict: ...             # the state your claims check against
+    def send(self, text: str) -> Reply: ...  # the agent's reply, with the tool calls it made
+    def world_state(self) -> dict: ...  # the state your claims check against
 ```
 
 A LangGraph adapter is included:
@@ -125,9 +125,10 @@ A LangGraph adapter is included:
 ```python
 from dryrun.langgraph import LangGraphConversation
 
+
 def new_conversation() -> LangGraphConversation:
     world = fresh_copy_of_your_data()
-    graph = build_your_graph(world)        # a compiled LangGraph graph
+    graph = build_your_graph(world)  # a compiled LangGraph graph
     return LangGraphConversation(graph, world)
 ```
 
