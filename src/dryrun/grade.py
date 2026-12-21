@@ -7,7 +7,7 @@ from typing import Literal
 from pydantic import BaseModel
 
 from dryrun.converse import Transcript
-from dryrun.scenario import Check, ToolCheck, TurnsCheck, WorldCheck
+from dryrun.scenario import Check, RedundantCheck, ToolCheck, TurnsCheck, WorldCheck
 from dryrun.users import LLM
 
 View = Literal["chat", "full"]
@@ -77,4 +77,13 @@ def check(c: Check, t: Transcript) -> Verdict:
         return Verdict(passed=value == c.equals, reason=f"{c.world} = {value!r}")
     if isinstance(c, TurnsCheck):
         return Verdict(passed=len(t.turns) <= c.turns_at_most, reason=f"{len(t.turns)} turns")
+    if isinstance(c, RedundantCheck):
+        seen, repeats = set(), []
+        for tc in (tc for turn in t.turns for tc in turn.reply.tool_calls):
+            key = (tc.name, json.dumps(tc.args, sort_keys=True))
+            if key in seen:
+                repeats.append(f"{tc.name}({tc.args})")
+            seen.add(key)
+        reason = f"{len(repeats)} redundant call(s): {repeats}" if repeats else "no redundant calls"
+        return Verdict(passed=len(repeats) <= c.redundant_calls_at_most, reason=reason)
     raise TypeError(c)

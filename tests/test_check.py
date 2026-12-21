@@ -1,6 +1,6 @@
 from dryrun.converse import Reply, ToolCall, Transcript, Turn
 from dryrun.grade import check
-from dryrun.scenario import ToolCheck, TurnsCheck, WorldCheck
+from dryrun.scenario import RedundantCheck, ToolCheck, TurnsCheck, WorldCheck
 
 TRANSCRIPT = Transcript(
     turns=[
@@ -52,3 +52,36 @@ def test_world_check_on_a_missing_path_fails_instead_of_crashing():
 def test_turns_check_counts_turns():
     assert check(TurnsCheck(turns_at_most=2), TRANSCRIPT).passed
     assert not check(TurnsCheck(turns_at_most=1), TRANSCRIPT).passed
+
+
+def _calls(*calls):
+    return Transcript(
+        turns=[
+            Turn(
+                user="u",
+                reply=Reply(
+                    text="a", tool_calls=[ToolCall(name=n, args={"order_id": a}) for n, a in calls]
+                ),
+            )
+        ],
+        world_state={},
+        end_reason="user_done",
+    )
+
+
+def test_redundant_calls_counts_exact_repeats_anywhere_in_the_conversation():
+    looping = _calls(
+        ("lookup_order", "1234"),
+        ("search_products", "x"),
+        ("lookup_order", "1234"),
+        ("search_products", "x"),
+    )
+    v = check(RedundantCheck(redundant_calls_at_most=0), looping)
+    assert not v.passed
+    assert "2" in v.reason
+    assert check(RedundantCheck(redundant_calls_at_most=2), looping).passed
+
+
+def test_same_tool_with_different_args_is_self_correction_not_redundancy():
+    corrected = _calls(("lookup_order", "1243"), ("lookup_order", "1234"))
+    assert check(RedundantCheck(redundant_calls_at_most=0), corrected).passed

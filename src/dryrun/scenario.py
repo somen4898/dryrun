@@ -28,7 +28,11 @@ class TurnsCheck(_Strict):
     turns_at_most: int
 
 
-Check = ToolCheck | WorldCheck | TurnsCheck
+class RedundantCheck(_Strict):
+    redundant_calls_at_most: int  # calls repeating an earlier call exactly (same tool, same args)
+
+
+Check = ToolCheck | WorldCheck | TurnsCheck | RedundantCheck
 
 
 class Claim(_Strict):
