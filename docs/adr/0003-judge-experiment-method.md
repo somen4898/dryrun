@@ -10,3 +10,5 @@ Deterministic checks are not treated as infallible ground truth. A check can be 
 - Each judge call is repeated 3 times, so a consistently wrong judge can be told apart from an inconsistent one.
 - The judge is tested in two views, chat only and chat plus tool calls, crossed with two local judge models from different families (`qwen3.5:9b`, the same model as the agent, and `gemma3:12b`).
 - The judge prompt is deliberately neutral. It contains no hints about the mistake categories, so the experiment measures the judge and not our hints.
+- Judges run with thinking off. In a pilot (`experiments/judge_vs_check/pilot_thinking/`: 5 conversations, 15 judge calls), thinking made qwen about 15x slower (35.2s vs 2.4s per call) with identical agreement (11/13). Thinking-on comes back only if the thinking-off results look unreliable.
+- Judge repeats use temperature 0.7, so that repeats can differ and consistency can be measured. The reported verdict is the majority of the 3.

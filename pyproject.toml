@@ -17,7 +17,7 @@ requires = ["hatchling"]
 build-backend = "hatchling.build"
 
 [tool.pytest.ini_options]
-testpaths = ["tests"]
+testpaths = ["tests", "experiments"]
 markers = ["ollama: needs a running local Ollama server"]
 addopts = "-m 'not ollama'"
 

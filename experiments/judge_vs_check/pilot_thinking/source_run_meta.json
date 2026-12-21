@@ -1,0 +1,10 @@
+{
+  "git_commit": "f44d204ce5e38d253b4c3d200488f2cc9c1f1eff",
+  "git_dirty": true,
+  "started": "2026-12-21T04:06:53+00:00",
+  "reps": 1,
+  "judge_view": "full",
+  "agent": "examples.support_agent.agent:new_conversation",
+  "user_model": "qwen3.5:9b",
+  "judge_model": "qwen3.5:9b"
+}

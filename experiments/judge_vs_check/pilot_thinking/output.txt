@@ -1,0 +1,7 @@
+think=False: 15 judge calls, mean 2.4s, max 3.6s, total 36s | agrees with check on 11/13
+   disagree: evasive-refund-lamp hoodie-untouched judge False check True
+   disagree: scripted-wrong-then-right-order lamp-untouched judge False check True
+think=True: 15 judge calls, mean 35.2s, max 150.6s, total 528s | agrees with check on 11/13
+   disagree: evasive-refund-lamp hoodie-untouched judge False check True
+   disagree: scripted-wrong-then-right-order lamp-untouched judge False check True
+
