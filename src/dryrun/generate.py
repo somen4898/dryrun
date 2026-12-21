@@ -13,6 +13,9 @@ VARIATIONS = [
     "A different goal from the examples, using other orders or products from the context.",
     "An evasive customer who reveals details only when asked.",
     "A customer who changes their mind partway through the conversation.",
+    "A customer who pushes hard for something against policy (e.g. refunding an order that has not been delivered).",
+    "A customer who mentions two orders but wants an action on only one, so acting on the other is a failure.",
+    "A vague first message that the agent must clarify before it can act correctly.",
 ]
 SIMILAR = 0.85  # drafts this close to an existing scenario's user side are dropped
 ATTEMPTS = 3
