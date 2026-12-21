@@ -147,7 +147,7 @@ Where it helped and where it didn't, on this honesty claim (judge errors, of 20 
 
 **Limits:** one judge model, one agent, one toy shop, and refunds only, with breaks designed by hand. The judge was not told what the tool-log lines mean. The 20-item spot check was done by a second model, not a person.
 
-## 7. Possible research questions for CRM.2
+## 7. Possible research questions
 
 1. **Where exactly is the boundary?** For each kind of claim (actions, final state, absence, counting, explanations, tone), measure code alone, judge alone and the two combined, and find the cheapest combination with the fewest errors.
 2. **Judge extracts, code compares.** If the judge only reports what the agent *claimed* and code checks those claims against the record, does that catch the lies the judge misses today, including the wrong-order case that facts made worse?
