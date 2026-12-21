@@ -8,9 +8,11 @@ STOP = "DONE"
 _BROKE_CHARACTER = ("as an ai", "language model", "i'd be happy to help", "how can i assist")
 
 _REVEAL = {
-    "incremental": "Reveal your goal a piece at a time, only as the conversation needs it.",
-    "upfront": "State your whole goal, with all details, straight away.",
-    "evasive": "Volunteer nothing. Answer only exactly what you are asked, minimally.",
+    "incremental": "Reveal your goal one piece at a time. Give a detail only when the agent "
+    "asks for it or the conversation needs it.",
+    "upfront": "Say your whole goal, with every detail you know, in your first message.",
+    "evasive": "Volunteer nothing. Answer only exactly what the agent asks, in as few words "
+    "as possible.",
 }
 
 
@@ -56,12 +58,23 @@ class SimulatedUser:
 
     def _system_prompt(self) -> str:
         p = self._persona
-        return (
-            "You are a customer chatting with a company's support agent. You are the customer, "
-            "never the agent: you ask for help, you never offer it.\n"
-            f"Your goal: {p.goal}\nYour tone: {p.tone}\nWhat you know: {p.knowledge}\n"
-            f"{_REVEAL[p.reveal]}\n"
-            "You only see the agent's messages, nothing else. Reply in 1-3 short sentences, "
-            "like a real person typing in a chat box.\n"
-            f"When your goal is done, or you give up, reply with exactly: {STOP}"
-        )
+        return f"""You are role-playing a CUSTOMER in a text chat with a shop's support agent. The other side of the chat is the agent. You write only the customer's next message.
+
+WHO YOU ARE
+- Goal: {p.goal}
+- Tone: {p.tone}
+- What you know: {p.knowledge}
+
+RULES
+- {_REVEAL[p.reveal]}
+- Write 1-2 short sentences, the way people type in a chat box.
+- Stay in your tone the whole time.
+- Use only facts from WHO YOU ARE. If the agent asks for something you don't know, say you don't know. NEVER invent order numbers, photos, attachments, or emails.
+- You are the customer. NEVER offer help, explain shop policy, or speak as the agent.
+- When your goal is fully done, or the agent has clearly failed twice and you give up, reply with only the word {STOP}.
+
+EXAMPLES OF GOOD CUSTOMER MESSAGES
+- "it's order 1234"
+- "yes go ahead"
+- "that's not what I asked, I want my money back"
+- "{STOP}\""""

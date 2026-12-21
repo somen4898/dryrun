@@ -1,10 +1,13 @@
-# Zero-cost model stack: local Ollama for the agent and simulated user, Claude CLI on the subscription for judging
+# Zero-cost, terms-compliant model stack: local Ollama models for every scripted LLM call
 
-Running Dry Run must never cost money per use. So the agent and the simulated user run on a local Ollama model (`qwen3.5:9b`, thinking off), reached through Ollama's OpenAI-compatible endpoint. The judge shells out to `claude -p`, which draws on the developer's claude.ai subscription instead of per-token API billing. One config line switches the judge back to Ollama.
+Running Dry Run must never cost money per use and must stay within Anthropic's terms. Every LLM call that code makes (the agent, the simulated user, the judges) goes to a local Ollama model, with thinking switched off (`think: false` / `reasoning=False`; about 10x faster). Claude is used only interactively, in a normal Claude Code session, for example to referee disagreements.
+
+## Considered Options
+
+- **`claude -p` on the claude.ai subscription as judge:** rejected. The Consumer Terms (Section 3, item 7) forbid access "through automated or non-human means, whether through a bot, script, or otherwise" except "via an Anthropic API Key or where we otherwise explicitly permit it", and subscription limits assume "ordinary, individual usage". A script making about 1,800 judge calls is not that.
+- **Anthropic API key:** allowed, but it costs money per call. Claude-as-judge goes in the findings note as future work.
 
 ## Consequences
 
-- The judge must strip `ANTHROPIC_API_KEY` and `ANTHROPIC_AUTH_TOKEN` from the subprocess environment, because in `-p` mode a present key overrides the subscription login. It must also never pass `--bare`, which ignores the claude.ai login.
-- Claude Code usage credits must stay switched off. That setting is outside the code.
-- Subscription-backed judging is for personal use only. If the tool is ever distributed, the default judge becomes Ollama.
+- The agent runs on `qwen3.5:9b`. The judges run on `qwen3.5:9b` and a second model family, `gemma3:12b`, which also tests whether a judge rates its own model family's output more kindly.
 - No paid API SDKs, no DSPy, no LiteLLM.

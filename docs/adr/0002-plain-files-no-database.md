@@ -1,6 +1,6 @@
 # Runs are plain files; no vector database or SQL database
 
-Each Run is a folder of JSON and JSONL files: one result row per scenario rep, one transcript per rep, and a separate errors file. Re-running skips reps already written. v1 used Qdrant, to find past failures that looked similar, and Postgres, to resume interrupted runs. Neither paid for its setup cost at this scale.
+Each Run is a folder of JSON and JSONL files: one result row per scenario rep, and one transcript per rep. Errors are marked as errors, never as fails. Re-running skips reps that already finished and retries the errored ones. v1 used Qdrant, to find past failures that looked similar, and Postgres, to resume interrupted runs. Neither paid for its setup cost at this scale.
 
 ## Considered Options
 

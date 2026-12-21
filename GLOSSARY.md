@@ -123,5 +123,5 @@ A Verdict of false for a Claim that is actually true. When "positive" means "pas
 _Avoid_: false negative (ambiguous here)
 
 **Referee**:
-A stronger model that decides a Claim's truth for a Disagreement that has no known answer.
+Whoever decides a Claim's truth for a Disagreement that has no known answer: Claude in an interactive session, spot-checked by a human.
 _Avoid_: adjudicator, oracle, arbiter

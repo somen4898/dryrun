@@ -23,3 +23,6 @@ addopts = "-m 'not ollama'"
 
 [tool.ruff]
 line-length = 100
+
+[project.scripts]
+dryrun = "dryrun.cli:main"

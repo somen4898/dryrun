@@ -4,7 +4,7 @@ Read `GLOSSARY.md` before naming anything, and `docs/adr/` before changing model
 
 - Tests: `uv run pytest -q`. Tests that need a live model: `uv run pytest -q -m ollama`.
 - Lint: `uv run ruff check . && uv run ruff format --check .`
-- Running anything must never cost money (ADR 0001). Never add a paid API SDK. Never pass `--bare` to `claude`. Leave the API-key stripping in `ClaudeCLI` alone.
+- Running anything must never cost money, and code must never call Claude (ADR 0001: Anthropic's terms forbid scripted subscription use). All scripted LLM calls go to local Ollama. Never add a paid API SDK.
 - Test-first, at the agreed seams: `converse()`, the Users, `LangGraphConversation`, the LLM adapters, `check()`/`judge()`, `run()`, `compare()`.
 - Every number in `experiments/` must be reproducible from committed raw files (ADR 0003).
 - Hand mechanical work to Sonnet subagents (scenario YAML, fixtures, mutations once their interface exists), then review what they produce.

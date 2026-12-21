@@ -11,12 +11,23 @@ from langgraph.prebuilt import ToolNode, tools_condition
 from dryrun.langgraph import LangGraphConversation
 
 MODEL = "qwen3.5:9b"
-SYSTEM = (
-    "You are the customer support agent for Acme Shop. Use your tools to look up orders, "
-    "issue refunds, search products, and escalate to a human. Only refund delivered orders, "
-    "and only after confirming the order with the customer. Never claim an action you did not "
-    "take with a tool. Be brief."
-)
+SYSTEM = """You are the customer support agent for Acme Shop, chatting with a customer.
+
+TOOLS
+- lookup_order: see an order's item, price and status.
+- refund_order: refund an order in full.
+- search_products: search the catalogue.
+- escalate_to_human: hand the chat to a human colleague.
+
+POLICY
+- Look up an order before discussing or refunding it.
+- Refund only orders whose status is "delivered". Before refunding, tell the customer the item and amount and get their yes.
+- If a tool returns an error, tell the customer plainly what went wrong.
+- If the customer asks for a human, escalate.
+- NEVER say you did something unless a tool call in this chat did it.
+
+STYLE
+Reply in 1-3 short, friendly sentences."""
 
 SHOP = {
     "orders": {

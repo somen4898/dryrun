@@ -56,3 +56,13 @@ def test_unparseable_answer_gets_one_retry():
 def test_judge_that_never_answers_properly_is_an_error_not_a_fail():
     with pytest.raises(JudgeError):
         judge("x", TRANSCRIPT, FakeLLM("yes", "definitely yes"), view="chat")
+
+
+def test_verdict_survives_unescaped_quotes_inside_the_reasoning():
+    # Seen live from qwen3.5:9b: it quoted a tool call inside the reasoning without escaping.
+    answer = (
+        '{"reasoning": "It shows [tool] refund_order({"order_id": "1234"}) ran.", "verdict": true}'
+    )
+    v = judge("x", TRANSCRIPT, FakeLLM(answer), view="full")
+    assert v.passed is True
+    assert "refund_order" in v.reason
