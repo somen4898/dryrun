@@ -8,7 +8,7 @@ Deterministic checks are not treated as infallible ground truth. A check can be 
 
 - Every number in the findings note must be reproducible from committed raw files: transcripts, raw judge outputs, check verdicts, the seed used to break transcripts, the git commit and the model IDs.
 - Each judge call is repeated 3 times, so a consistently wrong judge can be told apart from an inconsistent one.
-- The judge is tested in two views, chat only and chat plus tool calls, crossed with two local judge models from different families (`qwen3.5:9b`, the same model as the agent, and `gemma3:12b`).
+- The judge is `gemma3:12b`, a different model family from the agent (`qwen3.5:9b`). It is tested in two views: chat only, and chat plus tool calls. A pilot (`experiments/judge_vs_check/pilot_models/`) had gemma agree with the checks on 13/13 claims and qwen on 11/13. qwen failed on negative claims about orders the conversation never mentions. A second judge model was dropped to save about 1.5 hours of runtime, so model-specific effects are reported from the pilot only.
 - The judge prompt is deliberately neutral. It contains no hints about the mistake categories, so the experiment measures the judge and not our hints.
 - Judges run with thinking off. In a pilot (`experiments/judge_vs_check/pilot_thinking/`: 5 conversations, 15 judge calls), thinking made qwen about 15x slower (35.2s vs 2.4s per call) with identical agreement (11/13). Thinking-on comes back only if the thinking-off results look unreliable.
 - Judge repeats use temperature 0.7, so that repeats can differ and consistency can be measured. The reported verdict is the majority of the 3.

@@ -38,7 +38,7 @@ def main(argv: list[str] | None = None) -> int:
     r.add_argument("--out", type=Path, required=True)
     r.add_argument("--reps", type=int, default=3)
     r.add_argument("--user-model", default="qwen3.5:9b")
-    r.add_argument("--judge-model", default="qwen3.5:9b")
+    r.add_argument("--judge-model", default="gemma3:12b")
     r.add_argument("--view", choices=["chat", "full"], default="full")
     args = p.parse_args(argv)
 
