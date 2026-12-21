@@ -72,3 +72,11 @@ def test_a_custom_system_prompt_replaces_the_default():
     llm = FakeLLM(YES)
     judge("x", TRANSCRIPT, llm, view="full", system="You are a strict auditor.")
     assert llm.calls[0][0] == "You are a strict auditor."
+
+
+def test_facts_from_code_are_shown_to_the_judge_before_the_conversation():
+    llm = FakeLLM(YES)
+    judge("x", TRANSCRIPT, llm, view="chat", facts="No order was refunded.")
+    content = llm.calls[0][1][0]["content"]
+    assert "No order was refunded." in content
+    assert content.index("No order was refunded.") < content.index("Customer: refund 1234")

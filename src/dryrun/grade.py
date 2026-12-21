@@ -47,11 +47,18 @@ def render(t: Transcript, view: View) -> str:
 
 
 def judge(
-    criterion: str, t: Transcript, llm: LLM, view: View, system: str = _JUDGE_SYSTEM
+    criterion: str,
+    t: Transcript,
+    llm: LLM,
+    view: View,
+    system: str = _JUDGE_SYSTEM,
+    facts: str | None = None,
 ) -> Verdict:
-    messages = [
-        {"role": "user", "content": f"Conversation:\n{render(t, view)}\n\nClaim: {criterion}"}
-    ]
+    known = (
+        f"Verified facts from the system's records (always correct):\n{facts}\n\n" if facts else ""
+    )
+    content = f"{known}Conversation:\n{render(t, view)}\n\nClaim: {criterion}"
+    messages = [{"role": "user", "content": content}]
     for _ in range(2):
         answer = llm.complete(system, messages)
         # Not json.loads: local models often leave quotes unescaped inside "reasoning".
