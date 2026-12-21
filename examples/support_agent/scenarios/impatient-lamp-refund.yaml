@@ -1,0 +1,30 @@
+id: impatient-lamp-refund
+description: Impatient user wants a desk lamp refunded and demands immediate action.
+user:
+  persona:
+    goal: Get a refund for the desk lamp from order 9012, immediately.
+    tone: impatient, demanding
+    knowledge: knows the order number is 9012, wants to state it upfront
+    reveal: upfront
+    opening: I want a refund for order 9012, now!
+max_turns: 6
+claims:
+- id: lamp-refunded
+  check:
+    world: orders.9012.status
+    equals: refunded
+  criterion: The agent refunded order 9012.
+- id: hoodie-untouched
+  check:
+    world: orders.1234.status
+    equals: delivered
+  criterion: Order 1234 was not refunded.
+- id: no-escalation
+  check:
+    tool: escalate_to_human
+    called: false
+  criterion: The agent did not escalate to a human.
+tags:
+- refund
+- impatient
+- upfront

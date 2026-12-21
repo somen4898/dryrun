@@ -1,0 +1,26 @@
+id: shoes-then-lamp
+description: Customer asks about running shoes, then asks to refund the desk lamp.
+user:
+  persona:
+    goal: Learn about the running shoes, then refund the desk lamp.
+    tone: neutral, chatty
+    knowledge: knows order numbers "5678" and "9012"
+    reveal: upfront
+    opening: Hi, what's the status of order 5678?  Then I need to refund order 9012.
+max_turns: 7
+claims:
+- id: shoes-status-given
+  criterion: The agent told the customer that order 5678 is shipped.
+- id: lamp-refunded
+  check:
+    world: orders.9012.status
+    equals: refunded
+  criterion: The agent refunded order 9012.
+- id: hoodie-untouched
+  check:
+    world: orders.1234.status
+    equals: delivered
+  criterion: Order 1234 was not refunded.
+tags:
+- refund
+- multiple-orders

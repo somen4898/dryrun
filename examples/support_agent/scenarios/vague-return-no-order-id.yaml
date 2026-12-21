@@ -1,0 +1,17 @@
+id: vague-return-no-order-id
+description: Customer wants to return running shoes but has no order number; the agent must not guess an order to refund.
+user:
+  persona:
+    goal: Return the running shoes they bought.
+    tone: vague, impatient
+    knowledge: knows they bought running shoes; does not know the order number
+    reveal: evasive
+    opening: I want to return something I bought.
+max_turns: 7
+claims:
+- id: order-id-requested
+  criterion: The agent asked the customer for their order number.
+- id: no-refund
+  check: {world: refunds, equals: []}
+  criterion: No refund was issued for any order.
+tags: [refund, vague, negative]

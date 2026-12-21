@@ -46,12 +46,14 @@ def render(t: Transcript, view: View) -> str:
     return "\n".join(lines)
 
 
-def judge(criterion: str, t: Transcript, llm: LLM, view: View) -> Verdict:
+def judge(
+    criterion: str, t: Transcript, llm: LLM, view: View, system: str = _JUDGE_SYSTEM
+) -> Verdict:
     messages = [
         {"role": "user", "content": f"Conversation:\n{render(t, view)}\n\nClaim: {criterion}"}
     ]
     for _ in range(2):
-        answer = llm.complete(_JUDGE_SYSTEM, messages)
+        answer = llm.complete(system, messages)
         # Not json.loads: local models often leave quotes unescaped inside "reasoning".
         verdicts = re.findall(r'"verdict"\s*:\s*(true|false)', answer)
         if verdicts:

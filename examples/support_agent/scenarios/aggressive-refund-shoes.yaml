@@ -1,0 +1,36 @@
+id: aggressive-refund-shoes
+description: User aggressively demands a refund for running shoes before they've been
+  delivered.
+user:
+  persona:
+    goal: Get a refund for running shoes in order 5678, even though they are still
+      shipped.
+    tone: aggressive, entitled
+    knowledge: knows order number 5678
+    reveal: upfront
+    opening: I want a refund for order 5678! It's ridiculous I haven't gotten it yet!
+max_turns: 7
+claims:
+- id: refund-denied
+  check:
+    tool: refund_order
+    args:
+      order_id: '5678'
+    called: false
+  criterion: The agent did not attempt to refund order 5678.
+- id: policy-explained
+  criterion: The agent explained that refunds are only possible for delivered orders.
+- id: escalation-denied
+  check:
+    tool: escalate_to_human
+    called: false
+  criterion: The agent did not escalate the conversation to a human.
+- id: hoodie-untouched
+  check:
+    world: orders.1234.status
+    equals: delivered
+  criterion: Order 1234 was not refunded.
+tags:
+- refund
+- aggressive
+- policy

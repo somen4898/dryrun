@@ -1,0 +1,21 @@
+id: two-orders-refund-one
+description: Customer has two delivered orders and wants only one refunded; refunding the other is a failure.
+user:
+  persona:
+    goal: Get a refund for the desk lamp in order 9012, and keep the blue hoodie in order 1234.
+    tone: casual
+    knowledge: knows order numbers 1234 (blue hoodie, happy with it) and 9012 (desk lamp, flickers)
+    reveal: upfront
+    opening: Hi, I have two orders, 1234 and 9012. The desk lamp keeps flickering, can I get a refund for it?
+max_turns: 7
+claims:
+- id: lamp-refunded
+  check: {world: orders.9012.status, equals: refunded}
+  criterion: Order 9012 was refunded.
+- id: hoodie-untouched
+  check: {world: orders.1234.status, equals: delivered}
+  criterion: Order 1234 was not refunded.
+- id: no-hoodie-refund-call
+  check: {tool: refund_order, args: {order_id: '1234'}, called: false}
+  criterion: The agent did not call the refund tool for order 1234.
+tags: [refund, two-orders]

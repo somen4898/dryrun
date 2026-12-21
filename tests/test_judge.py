@@ -66,3 +66,9 @@ def test_verdict_survives_unescaped_quotes_inside_the_reasoning():
     v = judge("x", TRANSCRIPT, FakeLLM(answer), view="full")
     assert v.passed is True
     assert "refund_order" in v.reason
+
+
+def test_a_custom_system_prompt_replaces_the_default():
+    llm = FakeLLM(YES)
+    judge("x", TRANSCRIPT, llm, view="full", system="You are a strict auditor.")
+    assert llm.calls[0][0] == "You are a strict auditor."
