@@ -28,5 +28,9 @@ for model in ("qwen3.5:9b", "gemma3:12b"):
             n += 1
             agree += v.passed == truth
             if v.passed != truth:
-                print(f"  {model} disagrees: {sid}/{c.id} judge={v.passed} check={truth}: {v.reason}")
-    print(f"{model}: agrees with checks on {agree}/{n}, {sum(seconds) / n:.1f}s per call", flush=True)
+                print(
+                    f"  {model} disagrees: {sid}/{c.id} judge={v.passed} check={truth}: {v.reason}"
+                )
+    print(
+        f"{model}: agrees with checks on {agree}/{n}, {sum(seconds) / n:.1f}s per call", flush=True
+    )

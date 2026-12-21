@@ -1,4 +1,5 @@
-"""dryrun run <scenarios> --agent module:function --out runs/<name>"""
+"""dryrun run <scenarios> --agent module:function --out runs/<name>
+dryrun compare <baseline run> <new run>   (exit 1 on regression)"""
 
 import argparse
 import importlib
@@ -6,6 +7,7 @@ import sys
 from collections import Counter
 from pathlib import Path
 
+from dryrun.compare import compare
 from dryrun.llm import Ollama
 from dryrun.run import load_results, run
 from dryrun.scenario import load_scenarios
@@ -40,7 +42,15 @@ def main(argv: list[str] | None = None) -> int:
     r.add_argument("--user-model", default="qwen3.5:9b")
     r.add_argument("--judge-model", default="gemma3:12b")
     r.add_argument("--view", choices=["chat", "full"], default="full")
+    c = sub.add_parser("compare", help="compare a run to a baseline; exit 1 on regression")
+    c.add_argument("baseline", type=Path)
+    c.add_argument("run", type=Path)
     args = p.parse_args(argv)
+
+    if args.command == "compare":
+        report = compare(args.baseline, args.run)
+        print(report.text)
+        return 1 if report.regressions else 0
 
     run(
         load_scenarios(args.scenarios),
