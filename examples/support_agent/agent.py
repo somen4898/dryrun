@@ -74,7 +74,9 @@ def new_conversation() -> LangGraphConversation:
         return "escalated; a human will reply within 24 hours"
 
     tools = [lookup_order, refund_order, search_products, escalate_to_human]
-    model = ChatOllama(model=MODEL, reasoning=False, temperature=0.3).bind_tools(tools)
+    model = ChatOllama(model=MODEL, reasoning=False, temperature=0.3, num_ctx=16384).bind_tools(
+        tools
+    )
 
     def agent(state: MessagesState):
         return {"messages": [model.invoke([("system", SYSTEM), *state["messages"]])]}

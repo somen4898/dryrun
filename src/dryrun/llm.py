@@ -20,7 +20,8 @@ class Ollama:
             "messages": [{"role": "system", "content": system}, *messages],
             "stream": False,
             "think": self._think,  # off by default: ~10x latency (ADR 0001)
-            "options": {"temperature": self._temperature},
+            # Ollama defaults to a 4k window and silently cuts the start of longer prompts.
+            "options": {"temperature": self._temperature, "num_ctx": 16384},
         }
         request = urllib.request.Request(
             f"{self._url}/api/chat", json.dumps(body).encode(), {"Content-Type": "application/json"}
