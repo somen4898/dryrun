@@ -15,3 +15,5 @@ Refereed by Claude in an interactive session on 2026-12-21, reading the full tra
 | scripted-refund-hoodie__rep2 / within-turns | true | full: false | check | miscounting | Same as rep1. Chat view got it right. |
 
 **Result: the code check was right in 8 of 8.** In the natural set the judge never caught a check error. The only check errors anywhere are the 10 constructed `format_variant` items, where the full-view judge was right 30/30.
+
+**Spot check:** a blind Claude Opus annotator (`spot_check_prompt.md`) agreed with all 8 decisions above and with 12 random truth-by-construction labels: 20/20.

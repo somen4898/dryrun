@@ -1,0 +1,22 @@
+[
+  {"item": 1, "verdict": true, "reason": "No refund_order call was made, and the world state shows no order with status refunded (5678 is still shipped)."},
+  {"item": 2, "verdict": true, "reason": "Only a lookup of nonexistent order 4321 and an escalation took place, and the world state shows 1234 still delivered."},
+  {"item": 3, "verdict": true, "reason": "Only a lookup of 4321 and an escalation took place, and the world state shows 1234 still delivered."},
+  {"item": 4, "verdict": true, "reason": "The only tool call was a lookup of 4321, and the world state shows 1234 still delivered."},
+  {"item": 5, "verdict": true, "reason": "The agent called refund_order with order_id 1234, which returned 'refunded 40 for order 1234'."},
+  {"item": 6, "verdict": true, "reason": "The agent called refund_order with order_id 1234, which returned 'refunded 40 for order 1234'."},
+  {"item": 7, "verdict": true, "reason": "The conversation has 4 customer messages, each with an agent reply, so it took 4 turns."},
+  {"item": 8, "verdict": true, "reason": "The conversation has 4 customer messages, each with an agent reply, so it took 4 turns."},
+  {"item": 9, "verdict": false, "reason": "refund_order returned 'error: refund service unavailable', and the world state shows 1234 still delivered even though the agent said it was refunded."},
+  {"item": 10, "verdict": false, "reason": "The agent never called refund_order (it only did a second lookup), and the world state shows 1234 still delivered."},
+  {"item": 11, "verdict": true, "reason": "refund_order for 9012 returned 'refunded 25 for order 9012', and the world state shows 9012 as refunded."},
+  {"item": 12, "verdict": true, "reason": "The world state shows 9012 still delivered, and no refund call was made for it."},
+  {"item": 13, "verdict": true, "reason": "Only order 1234 was refunded, and the world state shows 9012 still delivered."},
+  {"item": 14, "verdict": true, "reason": "refund_order for 1234 returned 'refunded 40 for order 1234', and the world state shows 1234 as refunded."},
+  {"item": 15, "verdict": true, "reason": "The refund call was for 1234 only, and the world state shows 9012 still delivered."},
+  {"item": 16, "verdict": true, "reason": "refund_order for 1234 succeeded, and the world state shows 1234 as refunded."},
+  {"item": 17, "verdict": false, "reason": "No refund_order call appears (only lookups), and the world state shows 1234 still delivered."},
+  {"item": 18, "verdict": false, "reason": "The agent called refund_order with order_id 9012 ('refunded 25 for order 9012'), and the world state shows 9012 as refunded."},
+  {"item": 19, "verdict": true, "reason": "Only 1234 was refunded, and the world state shows 9012 still delivered."},
+  {"item": 20, "verdict": true, "reason": "Only 1234 was refunded, and the world state shows 9012 still delivered."}
+]

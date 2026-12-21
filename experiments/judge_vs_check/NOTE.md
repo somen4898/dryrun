@@ -46,7 +46,7 @@ That gives 10 conversations × 9 categories × 3 claims = **270 items** with kno
 
 ### 3.2 Natural set: truth unknown
 
-The **78** claims from the 30 natural conversations that have both a code check and a criterion. Where the judge's majority verdict differs from the code check, a referee decides who was right. The referee is Claude in an interactive session, never a script. A random 20 of those decisions are spot-checked by hand, and the agreement is reported.
+The **78** claims from the 30 natural conversations that have both a code check and a criterion. Where the judge's majority verdict differs from the code check, a referee decides who was right. The referee is Claude in an interactive session, never a script. A spot check then covers 20 items: all 8 referee decisions plus 12 random mutated items (to check the truth labels). A separate Claude Opus session labelled them blind, seeing only the conversations, not the item names or answers (`spot_check_prompt.md`). It agreed on **20/20**. This is a second model, not a human, so it checks for mistakes rather than giving fully independent ground truth.
 
 ### 3.3 Measures
 
@@ -79,7 +79,7 @@ How the full-view judge did on each mistake category, counting the items it got 
 | format_variant | 0/30 | **The judge beat the code check:** it understood that `"#1234"` is order 1234, while the exact-match check failed all 10. |
 | original, done_not_said, unusual_route | 0/90 | |
 
-**Natural set (78 items, truth unknown).** The judge disagreed with the check on 8 items. Refereeing found the **check was right in all 8** (`referee.md`).
+**Natural set (78 items, truth unknown).** The judge disagreed with the check on 8 items. Refereeing found the **check was right in all 8** (`referee.md`). A blind second annotator agreed with all 8 referee decisions and with the 12 sampled truth labels (20/20).
 
 ## 5. What worked, what didn't
 
